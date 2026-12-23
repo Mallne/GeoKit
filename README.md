@@ -124,6 +124,30 @@ dependencies {
 
 ---
 
+## Compose stability for consumers
+
+Geokit does not depend on Compose and does not annotate its models with Compose
+stability annotations. Compose consumers that compile Geokit types outside the
+Compose compiler may opt selected types into the compiler's stability
+configuration instead. This is a consumer-side contract: only list a type when
+it is genuinely immutable, its equality check is inexpensive, and profiling or
+compiler diagnostics show that treating it as stable is useful. Do not mark
+types stable merely to remove warnings.
+
+The AreaAssist Compose app currently configures these small value types:
+
+```text
+cloud.mallne.geokit.Vertex
+cloud.mallne.geokit.Boundary
+```
+
+Keep configuration entries exact rather than using a package wildcard. Revisit
+them if a listed model gains mutable state or a costly collection. The
+stability configuration format and behavior are documented in the
+[Compose stability guidance](https://developer.android.com/develop/ui/compose/performance/stability/fix).
+
+---
+
 ## 🤝 Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request or open an issue.
